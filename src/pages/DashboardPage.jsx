@@ -52,10 +52,10 @@ export default function DashboardPage() {
 
       <Row className="g-3 mb-4">
         {[
-          { label: 'Total',      value: counts.total,    color: '#0d3b66', icon: '📋' },
-          { label: 'En proceso', value: counts.pending,  color: '#f39c12', icon: '⏳' },
-          { label: 'Aprobadas',  value: counts.approved, color: '#27ae60', icon: '✅' },
-          { label: 'Rechazadas', value: counts.rejected, color: '#e74c3c', icon: '❌' },
+          { label: 'Total',      value: counts.total,    color: '#0d3b66' },
+          { label: 'En proceso', value: counts.pending,  color: '#f39c12' },
+          { label: 'Aprobadas',  value: counts.approved, color: '#27ae60' },
+          { label: 'Rechazadas', value: counts.rejected, color: '#e74c3c' },
         ].map((card) => (
           <Col key={card.label} xs={6} lg={3}>
             <Card className="border-0 shadow-sm h-100" style={{ borderRadius: 12 }}>
@@ -93,7 +93,7 @@ export default function DashboardPage() {
               onMouseLeave={(e) => e.currentTarget.style.transform = 'translateY(0)'}
             >
               <Card.Body className="py-4">
-                <div style={{ fontSize: 36, marginBottom: 8 }}>➕</div>
+                <div style={{ fontSize: 36, marginBottom: 8 }}></div>
                 <div className="fw-semibold">Nueva Solicitud</div>
                 <div className="text-muted" style={{ fontSize: 13 }}>
                   Crear una nueva solicitud de inversión
@@ -112,7 +112,7 @@ export default function DashboardPage() {
             onMouseLeave={(e) => e.currentTarget.style.transform = 'translateY(0)'}
           >
             <Card.Body className="py-4">
-              <div style={{ fontSize: 36, marginBottom: 8 }}>📄</div>
+              <div style={{ fontSize: 36, marginBottom: 8 }}></div>
               <div className="fw-semibold">Mis Solicitudes</div>
               <div className="text-muted" style={{ fontSize: 13 }}>
                 Ver todas mis solicitudes
@@ -165,7 +165,7 @@ export default function DashboardPage() {
             </div>
           ) : recentRequests.length === 0 ? (
             <div className="text-center py-5 text-muted">
-              <div style={{ fontSize: 48, marginBottom: 8 }}>📭</div>
+              <div style={{ fontSize: 48, marginBottom: 8 }}></div>
               <p>No hay solicitudes aún.</p>
               {isSolicitante() && (
                 <Button variant="primary" onClick={() => navigate('/solicitudes/nueva')}>

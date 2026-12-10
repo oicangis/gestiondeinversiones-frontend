@@ -54,7 +54,7 @@ export default function RequestsListPage() {
               border: 'none', borderRadius: 8, fontSize: 14,
             }}
           >
-            ➕ Nueva Solicitud
+             Nueva Solicitud
           </Button>
         )}
       </div>

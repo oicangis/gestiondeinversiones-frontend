@@ -82,7 +82,7 @@ export default function NewRequestPage() {
         <Card className="border-0 shadow-sm mb-4" style={{ borderRadius: 12 }}>
           <Card.Header className="bg-white border-0 pt-4 px-4 pb-0">
             <h6 className="fw-bold mb-0" style={{ color: '#0a2d50' }}>
-              📋 Información General
+               Información General
             </h6>
           </Card.Header>
           <Card.Body className="p-4">
@@ -170,7 +170,7 @@ export default function NewRequestPage() {
         <Card className="border-0 shadow-sm mb-4" style={{ borderRadius: 12 }}>
           <Card.Header className="bg-white border-0 pt-4 px-4 pb-0">
             <h6 className="fw-bold mb-0" style={{ color: '#0a2d50' }}>
-              💰 Datos Financieros y de Proveedor
+               Datos Financieros y de Proveedor
             </h6>
           </Card.Header>
           <Card.Body className="p-4">
@@ -268,7 +268,7 @@ export default function NewRequestPage() {
         <Card className="border-0 shadow-sm mb-4" style={{ borderRadius: 12 }}>
           <Card.Header className="bg-white border-0 pt-4 px-4 pb-0">
             <h6 className="fw-bold mb-0" style={{ color: '#0a2d50' }}>
-              📝 Fundamentación
+               Fundamentación
             </h6>
           </Card.Header>
           <Card.Body className="p-4">
@@ -312,7 +312,7 @@ export default function NewRequestPage() {
           >
             {loading ? (
               <><Spinner animation="border" size="sm" className="me-2" />Creando...</>
-            ) : '💾 Guardar Solicitud'}
+            ) : ' Guardar Solicitud'}
           </Button>
         </div>
       </Form>

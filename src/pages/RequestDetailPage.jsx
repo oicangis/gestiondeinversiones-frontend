@@ -5,12 +5,12 @@ import { useAuth } from '../context/AuthContext';
 import api from '../services/api';
 
 const STATUS_MAP = {
-  DRAFT:               { label: 'Borrador',           bg: 'secondary', icon: '📝' },
-  PENDING_ECONOMY:     { label: 'Dir. Económico',     bg: 'warning',   icon: '⏳' },
-  PENDING_ENTITY_HEAD: { label: 'Jefe de Entidad',    bg: 'info',      icon: '⏳' },
-  PENDING_SPECIALIST:  { label: 'Especialista',       bg: 'primary',   icon: '⏳' },
-  APPROVED:            { label: 'Aprobada',           bg: 'success',   icon: '✅' },
-  REJECTED:            { label: 'Rechazada',          bg: 'danger',    icon: '❌' },
+  DRAFT:               { label: 'Borrador',           bg: 'secondary' },
+  PENDING_ECONOMY:     { label: 'Dir. Económico',     bg: 'warning' },
+  PENDING_ENTITY_HEAD: { label: 'Jefe de Entidad',    bg: 'info' },
+  PENDING_SPECIALIST:  { label: 'Especialista',       bg: 'primary' },
+  APPROVED:            { label: 'Aprobada',           bg: 'success' },
+  REJECTED:            { label: 'Rechazada',          bg: 'danger' },
 };
 
 export default function RequestDetailPage() {
@@ -75,7 +75,7 @@ export default function RequestDetailPage() {
     <Container className="px-4"><Alert variant="danger">{error}</Alert></Container>
   );
 
-  const status   = STATUS_MAP[request.status] ?? { label: request.status, bg: 'secondary', icon: '❓' };
+  const status   = STATUS_MAP[request.status] ?? { label: request.status, bg: 'secondary' };
   const isCreator = request.creator?.id === user?.id;
   const canSubmit  = isCreator && request.status === 'DRAFT';
   const canApprove = isApprover() && ['PENDING_ECONOMY','PENDING_ENTITY_HEAD','PENDING_SPECIALIST'].includes(request.status);
@@ -107,7 +107,7 @@ export default function RequestDetailPage() {
               disabled={actionLoading}
               style={{ background: 'linear-gradient(90deg,#0a2d50,#1565a0)', border: 'none', borderRadius: 8, fontSize: 13 }}
             >
-              {actionLoading ? <Spinner size="sm" /> : '📤 Enviar al Director Económico'}
+              {actionLoading ? <Spinner size="sm" /> : ' Enviar al Director Económico'}
             </Button>
           )}
           {canApprove && (
@@ -117,7 +117,7 @@ export default function RequestDetailPage() {
               disabled={actionLoading}
               style={{ borderRadius: 8, fontSize: 13 }}
             >
-              {actionLoading ? <Spinner size="sm" /> : '✅ Aprobar'}
+              {actionLoading ? <Spinner size="sm" /> : ' Aprobar'}
             </Button>
           )}
           {canReject && (
@@ -127,7 +127,7 @@ export default function RequestDetailPage() {
               disabled={actionLoading}
               style={{ borderRadius: 8, fontSize: 13 }}
             >
-              ❌ Rechazar
+               Rechazar
             </Button>
           )}
           {canAssign && (
@@ -137,7 +137,7 @@ export default function RequestDetailPage() {
               disabled={actionLoading}
               style={{ borderRadius: 8, fontSize: 13 }}
             >
-              🔢 Asignar Número
+               Asignar Número
             </Button>
           )}
           {canResubmit && (
@@ -156,7 +156,7 @@ export default function RequestDetailPage() {
 
       {request.status === 'REJECTED' && request.rejectionReason && (
         <Alert variant="danger" className="mb-4" style={{ borderRadius: 12 }}>
-          <strong>❌ Motivo de rechazo:</strong> {request.rejectionReason}
+          <strong> Motivo de rechazo:</strong> {request.rejectionReason}
           {request.rejectionObservations && (
             <p className="mb-0 mt-1" style={{ fontSize: 13 }}>
               <strong>Observaciones:</strong> {request.rejectionObservations}
@@ -167,14 +167,14 @@ export default function RequestDetailPage() {
 
       {request.approvalNumber && (
         <Alert variant="success" className="mb-4" style={{ borderRadius: 12 }}>
-          <strong>✅ Número de Aprobación:</strong> {request.approvalNumber}
+          <strong> Número de Aprobación:</strong> {request.approvalNumber}
         </Alert>
       )}
 
        {request.finalPdfUrl && (
         <Alert variant="info" className="mb-4" style={{ borderRadius: 12 }}>
           <div className="d-flex justify-content-between align-items-center">
-            <span>📄 <strong>Documento PDF generado</strong></span>
+            <span> <strong>Documento PDF generado</strong></span>
             <a
               href={request.finalPdfUrl}
               target="_blank"
@@ -216,7 +216,7 @@ export default function RequestDetailPage() {
         <Col xs={12} md={6}>
           <Card className="border-0 shadow-sm h-100" style={{ borderRadius: 12 }}>
             <Card.Header className="bg-white border-0 pt-4 px-4 pb-0">
-              <h6 className="fw-bold mb-0" style={{ color: '#0a2d50' }}>💰 Datos Financieros</h6>
+              <h6 className="fw-bold mb-0" style={{ color: '#0a2d50' }}> Datos Financieros</h6>
             </Card.Header>
             <Card.Body className="p-4">
               <div className="text-center mb-4">
@@ -238,7 +238,7 @@ export default function RequestDetailPage() {
                 <div className="py-2" style={{ fontSize: 13 }}>
                   <div className="text-muted mb-1">Oferta del proveedor</div>
                   <a href={request.providerOfferUrl} target="_blank" rel="noreferrer" style={{ fontSize: 13 }}>
-                    Ver documento 🔗
+                    Ver documento 
                   </a>
                 </div>
               )}
@@ -262,7 +262,7 @@ export default function RequestDetailPage() {
 
       <Modal show={showRejectModal} onHide={() => setShowRejectModal(false)} centered>
         <Modal.Header closeButton>
-          <Modal.Title style={{ fontSize: 16 }}>❌ Rechazar Solicitud</Modal.Title>
+          <Modal.Title style={{ fontSize: 16 }}> Rechazar Solicitud</Modal.Title>
         </Modal.Header>
         <Modal.Body>
           <Form.Group className="mb-3">
@@ -302,7 +302,7 @@ export default function RequestDetailPage() {
 
       <Modal show={showAssignModal} onHide={() => setShowAssignModal(false)} centered>
         <Modal.Header closeButton>
-          <Modal.Title style={{ fontSize: 16 }}>🔢 Asignar Número de Aprobación</Modal.Title>
+          <Modal.Title style={{ fontSize: 16 }}> Asignar Número de Aprobación</Modal.Title>
         </Modal.Header>
         <Modal.Body>
           <Form.Group>

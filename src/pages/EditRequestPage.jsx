@@ -117,7 +117,7 @@ export default function EditRequestPage() {
 
       {original?.rejectionReason && (
         <Alert variant="danger" className="mb-4" style={{ borderRadius: 12 }}>
-          <div className="fw-semibold mb-1">❌ Motivo del rechazo:</div>
+          <div className="fw-semibold mb-1"> Motivo del rechazo:</div>
           <div>{original.rejectionReason}</div>
           {original.rejectionObservations && (
             <div className="mt-2 pt-2 border-top border-danger-subtle">
@@ -133,7 +133,7 @@ export default function EditRequestPage() {
       <Form onSubmit={handleSubmit}>
         <Card className="border-0 shadow-sm mb-4" style={{ borderRadius: 12 }}>
           <Card.Header className="bg-white border-0 pt-4 px-4 pb-0">
-            <h6 className="fw-bold mb-0" style={{ color: '#0a2d50' }}>📋 Información General</h6>
+            <h6 className="fw-bold mb-0" style={{ color: '#0a2d50' }}> Información General</h6>
           </Card.Header>
           <Card.Body className="p-4">
             <Row className="g-3">
@@ -212,7 +212,7 @@ export default function EditRequestPage() {
 
         <Card className="border-0 shadow-sm mb-4" style={{ borderRadius: 12 }}>
           <Card.Header className="bg-white border-0 pt-4 px-4 pb-0">
-            <h6 className="fw-bold mb-0" style={{ color: '#0a2d50' }}>💰 Datos Financieros y de Proveedor</h6>
+            <h6 className="fw-bold mb-0" style={{ color: '#0a2d50' }}> Datos Financieros y de Proveedor</h6>
           </Card.Header>
           <Card.Body className="p-4">
             <Row className="g-3">
@@ -303,7 +303,7 @@ export default function EditRequestPage() {
 
         <Card className="border-0 shadow-sm mb-4" style={{ borderRadius: 12 }}>
           <Card.Header className="bg-white border-0 pt-4 px-4 pb-0">
-            <h6 className="fw-bold mb-0" style={{ color: '#0a2d50' }}>📝 Fundamentación</h6>
+            <h6 className="fw-bold mb-0" style={{ color: '#0a2d50' }}> Fundamentación</h6>
           </Card.Header>
           <Card.Body className="p-4">
             <Form.Group>
@@ -345,7 +345,7 @@ export default function EditRequestPage() {
           >
             {saving ? (
               <><Spinner animation="border" size="sm" className="me-2" />Reenviando...</>
-            ) : '📤 Corregir y Reenviar'}
+            ) : ' Corregir y Reenviar'}
           </Button>
         </div>
       </Form>
