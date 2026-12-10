@@ -104,10 +104,10 @@ export default function EditRequestPage() {
           style={{ fontSize: 13, textDecoration: 'none' }}
           onClick={() => navigate(`/solicitudes/${id}`)}
         >
-          ← Volver al detalle
+          <i className="bi bi-arrow-left me-1" aria-hidden="true"></i>Volver al detalle
         </button>
         <div className="d-flex align-items-center gap-2 mb-1">
-          <h4 className="fw-bold mb-0">✏️ Corregir Solicitud</h4>
+          <h4 className="fw-bold mb-0"><i className="bi bi-pencil-square me-2" aria-hidden="true"></i>Corregir Solicitud</h4>
           <Badge bg="secondary" style={{ fontSize: 12 }}>{original?.requestNumber}</Badge>
         </div>
         <p className="text-muted mb-0" style={{ fontSize: 13 }}>
@@ -117,7 +117,7 @@ export default function EditRequestPage() {
 
       {original?.rejectionReason && (
         <Alert variant="danger" className="mb-4" style={{ borderRadius: 12 }}>
-          <div className="fw-semibold mb-1"> Motivo del rechazo:</div>
+          <div className="fw-semibold mb-1"><i className="bi bi-x-circle me-1" aria-hidden="true"></i>Motivo del rechazo:</div>
           <div>{original.rejectionReason}</div>
           {original.rejectionObservations && (
             <div className="mt-2 pt-2 border-top border-danger-subtle">
@@ -133,7 +133,7 @@ export default function EditRequestPage() {
       <Form onSubmit={handleSubmit}>
         <Card className="border-0 shadow-sm mb-4" style={{ borderRadius: 12 }}>
           <Card.Header className="bg-white border-0 pt-4 px-4 pb-0">
-            <h6 className="fw-bold mb-0" style={{ color: '#0a2d50' }}> Información General</h6>
+            <h6 className="fw-bold mb-0" style={{ color: '#0a2d50' }}><i className="bi bi-info-circle me-2" aria-hidden="true"></i>Informaci?n General</h6>
           </Card.Header>
           <Card.Body className="p-4">
             <Row className="g-3">
@@ -212,7 +212,7 @@ export default function EditRequestPage() {
 
         <Card className="border-0 shadow-sm mb-4" style={{ borderRadius: 12 }}>
           <Card.Header className="bg-white border-0 pt-4 px-4 pb-0">
-            <h6 className="fw-bold mb-0" style={{ color: '#0a2d50' }}> Datos Financieros y de Proveedor</h6>
+            <h6 className="fw-bold mb-0" style={{ color: '#0a2d50' }}><i className="bi bi-cash-stack me-2" aria-hidden="true"></i>Datos Financieros y de Proveedor</h6>
           </Card.Header>
           <Card.Body className="p-4">
             <Row className="g-3">
@@ -303,7 +303,7 @@ export default function EditRequestPage() {
 
         <Card className="border-0 shadow-sm mb-4" style={{ borderRadius: 12 }}>
           <Card.Header className="bg-white border-0 pt-4 px-4 pb-0">
-            <h6 className="fw-bold mb-0" style={{ color: '#0a2d50' }}> Fundamentación</h6>
+            <h6 className="fw-bold mb-0" style={{ color: '#0a2d50' }}><i className="bi bi-journal-text me-2" aria-hidden="true"></i>Fundamentaci?n</h6>
           </Card.Header>
           <Card.Body className="p-4">
             <Form.Group>
@@ -345,7 +345,7 @@ export default function EditRequestPage() {
           >
             {saving ? (
               <><Spinner animation="border" size="sm" className="me-2" />Reenviando...</>
-            ) : ' Corregir y Reenviar'}
+            ) : <><i className="bi bi-send me-1" aria-hidden="true"></i>Corregir y Reenviar</>}
           </Button>
         </div>
       </Form>

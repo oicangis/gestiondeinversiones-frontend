@@ -52,22 +52,22 @@ export default function Navbar() {
         <BsNavbar.Collapse id="main-nav">
           <Nav className="me-auto ms-3 gap-1">
             <span style={navLinkStyle('/dashboard')} onClick={() => navigate('/dashboard')}>
-               Inicio
+              <i className="bi bi-house-door me-1" aria-hidden="true"></i>Inicio
             </span>
 
             <span style={navLinkStyle('/solicitudes')} onClick={() => navigate('/solicitudes')}>
-              Solicitudes
+              <i className="bi bi-file-earmark-text me-1" aria-hidden="true"></i>Solicitudes
             </span>
 
             {isSolicitante() && (
               <span style={navLinkStyle('/solicitudes/nueva')} onClick={() => navigate('/solicitudes/nueva')}>
-                 Nueva Solicitud
+                <i className="bi bi-plus-circle me-1" aria-hidden="true"></i>Nueva Solicitud
               </span>
             )}
 
             {isApprover() && (
               <span style={navLinkStyle('/solicitudes/pendientes')} onClick={() => navigate('/solicitudes/pendientes')}>
-                 Pendientes
+                <i className="bi bi-clock-history me-1" aria-hidden="true"></i>Pendientes
               </span>
             )}
           </Nav>
@@ -78,7 +78,7 @@ export default function Navbar() {
               size="sm"
               style={{ borderRadius: 8, fontSize: 13, border: '1px solid rgba(255,255,255,0.4)' }}
             >
-               {user?.firstName} {user?.lastName}
+              <i className="bi bi-person-circle me-1" aria-hidden="true"></i>{user?.firstName} {user?.lastName}
             </Dropdown.Toggle>
             <Dropdown.Menu style={{ borderRadius: 10, boxShadow: '0 4px 20px rgba(0,0,0,0.15)', minWidth: 200 }}>
               <Dropdown.Header style={{ fontSize: 12 }}>
@@ -86,7 +86,7 @@ export default function Navbar() {
               </Dropdown.Header>
               <Dropdown.Divider />
               <Dropdown.Item onClick={handleLogout} style={{ fontSize: 13, color: '#e74c3c' }}>
-                 Cerrar sesión
+                <i className="bi bi-box-arrow-right me-2" aria-hidden="true"></i>Cerrar sesión
               </Dropdown.Item>
             </Dropdown.Menu>
           </Dropdown>

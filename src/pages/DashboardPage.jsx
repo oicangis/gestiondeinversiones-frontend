@@ -52,10 +52,10 @@ export default function DashboardPage() {
 
       <Row className="g-3 mb-4">
         {[
-          { label: 'Total',      value: counts.total,    color: '#0d3b66' },
-          { label: 'En proceso', value: counts.pending,  color: '#f39c12' },
-          { label: 'Aprobadas',  value: counts.approved, color: '#27ae60' },
-          { label: 'Rechazadas', value: counts.rejected, color: '#e74c3c' },
+          { label: 'Total',      value: counts.total,    color: '#0d3b66', icon: 'bi-collection' },
+          { label: 'En proceso', value: counts.pending,  color: '#f39c12', icon: 'bi-hourglass-split' },
+          { label: 'Aprobadas',  value: counts.approved, color: '#27ae60', icon: 'bi-check-circle' },
+          { label: 'Rechazadas', value: counts.rejected, color: '#e74c3c', icon: 'bi-x-circle' },
         ].map((card) => (
           <Col key={card.label} xs={6} lg={3}>
             <Card className="border-0 shadow-sm h-100" style={{ borderRadius: 12 }}>
@@ -65,14 +65,14 @@ export default function DashboardPage() {
                     width: 52, height: 52, borderRadius: 12,
                     background: card.color + '15',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    fontSize: 24, flexShrink: 0,
+                    fontSize: 24, flexShrink: 0, color: card.color,
                   }}
                 >
-                  {card.icon}
+                  <i className={`bi ${card.icon}`} aria-hidden="true"></i>
                 </div>
                 <div>
                   <div className="fw-bold" style={{ fontSize: 26, lineHeight: 1, color: card.color }}>
-                    {loading ? '—' : card.value}
+                    {loading ? '?' : card.value}
                   </div>
                   <div className="text-muted" style={{ fontSize: 13 }}>{card.label}</div>
                 </div>
@@ -93,10 +93,10 @@ export default function DashboardPage() {
               onMouseLeave={(e) => e.currentTarget.style.transform = 'translateY(0)'}
             >
               <Card.Body className="py-4">
-                <div style={{ fontSize: 36, marginBottom: 8 }}></div>
+                <div style={{ fontSize: 36, marginBottom: 8, color: '#0d3b66' }}><i className="bi bi-plus-circle" aria-hidden="true"></i></div>
                 <div className="fw-semibold">Nueva Solicitud</div>
                 <div className="text-muted" style={{ fontSize: 13 }}>
-                  Crear una nueva solicitud de inversión
+                  Crear una nueva solicitud de inversi?n
                 </div>
               </Card.Body>
             </Card>
@@ -112,7 +112,7 @@ export default function DashboardPage() {
             onMouseLeave={(e) => e.currentTarget.style.transform = 'translateY(0)'}
           >
             <Card.Body className="py-4">
-              <div style={{ fontSize: 36, marginBottom: 8 }}></div>
+              <div style={{ fontSize: 36, marginBottom: 8, color: '#0d3b66' }}><i className="bi bi-card-list" aria-hidden="true"></i></div>
               <div className="fw-semibold">Mis Solicitudes</div>
               <div className="text-muted" style={{ fontSize: 13 }}>
                 Ver todas mis solicitudes
@@ -131,10 +131,10 @@ export default function DashboardPage() {
               onMouseLeave={(e) => e.currentTarget.style.transform = 'translateY(0)'}
             >
               <Card.Body className="py-4">
-                <div style={{ fontSize: 36, marginBottom: 8 }}>⏳</div>
-                <div className="fw-semibold">Pendientes de Aprobación</div>
+                <div style={{ fontSize: 36, marginBottom: 8, color: '#f39c12' }}><i className="bi bi-clock-history" aria-hidden="true"></i></div>
+                <div className="fw-semibold">Pendientes de Aprobaci?n</div>
                 <div className="text-muted" style={{ fontSize: 13 }}>
-                  Solicitudes que requieren su revisión
+                  Solicitudes que requieren su revisi?n
                 </div>
               </Card.Body>
             </Card>
@@ -165,8 +165,8 @@ export default function DashboardPage() {
             </div>
           ) : recentRequests.length === 0 ? (
             <div className="text-center py-5 text-muted">
-              <div style={{ fontSize: 48, marginBottom: 8 }}></div>
-              <p>No hay solicitudes aún.</p>
+              <div style={{ fontSize: 48, marginBottom: 8 }}><i className="bi bi-inbox" aria-hidden="true"></i></div>
+              <p>No hay solicitudes a?n.</p>
               {isSolicitante() && (
                 <Button variant="primary" onClick={() => navigate('/solicitudes/nueva')}>
                   Crear primera solicitud

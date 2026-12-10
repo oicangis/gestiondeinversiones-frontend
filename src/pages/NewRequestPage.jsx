@@ -68,7 +68,7 @@ export default function NewRequestPage() {
           style={{ fontSize: 13, textDecoration: 'none' }}
           onClick={() => navigate('/solicitudes')}
         >
-          ← Volver a solicitudes
+          <i className="bi bi-arrow-left me-1" aria-hidden="true"></i>Volver a solicitudes
         </button>
         <h4 className="fw-bold mb-1">Nueva Solicitud de Inversión</h4>
         <p className="text-muted mb-0" style={{ fontSize: 13 }}>
@@ -81,8 +81,7 @@ export default function NewRequestPage() {
       <Form onSubmit={handleSubmit}>
         <Card className="border-0 shadow-sm mb-4" style={{ borderRadius: 12 }}>
           <Card.Header className="bg-white border-0 pt-4 px-4 pb-0">
-            <h6 className="fw-bold mb-0" style={{ color: '#0a2d50' }}>
-               Información General
+            <h6 className="fw-bold mb-0" style={{ color: '#0a2d50' }}><i className="bi bi-info-circle me-2" aria-hidden="true"></i>Informaci?n General
             </h6>
           </Card.Header>
           <Card.Body className="p-4">
@@ -169,8 +168,7 @@ export default function NewRequestPage() {
 
         <Card className="border-0 shadow-sm mb-4" style={{ borderRadius: 12 }}>
           <Card.Header className="bg-white border-0 pt-4 px-4 pb-0">
-            <h6 className="fw-bold mb-0" style={{ color: '#0a2d50' }}>
-               Datos Financieros y de Proveedor
+            <h6 className="fw-bold mb-0" style={{ color: '#0a2d50' }}><i className="bi bi-cash-stack me-2" aria-hidden="true"></i>Datos Financieros y de Proveedor
             </h6>
           </Card.Header>
           <Card.Body className="p-4">
@@ -267,8 +265,7 @@ export default function NewRequestPage() {
 
         <Card className="border-0 shadow-sm mb-4" style={{ borderRadius: 12 }}>
           <Card.Header className="bg-white border-0 pt-4 px-4 pb-0">
-            <h6 className="fw-bold mb-0" style={{ color: '#0a2d50' }}>
-               Fundamentación
+            <h6 className="fw-bold mb-0" style={{ color: '#0a2d50' }}><i className="bi bi-journal-text me-2" aria-hidden="true"></i>Fundamentaci?n
             </h6>
           </Card.Header>
           <Card.Body className="p-4">
@@ -312,7 +309,7 @@ export default function NewRequestPage() {
           >
             {loading ? (
               <><Spinner animation="border" size="sm" className="me-2" />Creando...</>
-            ) : ' Guardar Solicitud'}
+            ) : <><i className="bi bi-save me-1" aria-hidden="true"></i>Guardar Solicitud</>}
           </Button>
         </div>
       </Form>

@@ -54,7 +54,7 @@ export default function RequestsListPage() {
               border: 'none', borderRadius: 8, fontSize: 14,
             }}
           >
-             Nueva Solicitud
+            <i className="bi bi-plus-circle me-1" aria-hidden="true"></i>Nueva Solicitud
           </Button>
         )}
       </div>
@@ -65,7 +65,7 @@ export default function RequestsListPage() {
             <Col xs={12} md={6}>
               <InputGroup>
                 <InputGroup.Text style={{ background: '#f8f9fa', border: '1px solid #dee2e6' }}>
-                  🔍
+                  <i className="bi bi-search" aria-hidden="true"></i>
                 </InputGroup.Text>
                 <Form.Control
                   placeholder="Buscar por número, programa o entidad..."
@@ -111,7 +111,7 @@ export default function RequestsListPage() {
             </div>
           ) : filtered.length === 0 ? (
             <div className="text-center py-5 text-muted">
-              <div style={{ fontSize: 48, marginBottom: 8 }}>📭</div>
+              <div style={{ fontSize: 48, marginBottom: 8 }}><i className="bi bi-inbox" aria-hidden="true"></i></div>
               <p className="mb-1 fw-semibold">No se encontraron solicitudes</p>
               <p style={{ fontSize: 13 }}>Intenta cambiar los filtros de búsqueda</p>
             </div>

@@ -5,12 +5,12 @@ import { useAuth } from '../context/AuthContext';
 import api from '../services/api';
 
 const STATUS_MAP = {
-  DRAFT:               { label: 'Borrador',           bg: 'secondary' },
-  PENDING_ECONOMY:     { label: 'Dir. Económico',     bg: 'warning' },
-  PENDING_ENTITY_HEAD: { label: 'Jefe de Entidad',    bg: 'info' },
-  PENDING_SPECIALIST:  { label: 'Especialista',       bg: 'primary' },
-  APPROVED:            { label: 'Aprobada',           bg: 'success' },
-  REJECTED:            { label: 'Rechazada',          bg: 'danger' },
+  DRAFT:               { label: 'Borrador',           bg: 'secondary', icon: 'bi-file-earmark' },
+  PENDING_ECONOMY:     { label: 'Dir. Econ?mico',     bg: 'warning',   icon: 'bi-hourglass-split' },
+  PENDING_ENTITY_HEAD: { label: 'Jefe de Entidad',    bg: 'info',      icon: 'bi-person-check' },
+  PENDING_SPECIALIST:  { label: 'Especialista',       bg: 'primary',   icon: 'bi-clipboard-check' },
+  APPROVED:            { label: 'Aprobada',           bg: 'success',   icon: 'bi-check-circle' },
+  REJECTED:            { label: 'Rechazada',          bg: 'danger',    icon: 'bi-x-circle' },
 };
 
 export default function RequestDetailPage() {
@@ -75,7 +75,7 @@ export default function RequestDetailPage() {
     <Container className="px-4"><Alert variant="danger">{error}</Alert></Container>
   );
 
-  const status   = STATUS_MAP[request.status] ?? { label: request.status, bg: 'secondary' };
+  const status   = STATUS_MAP[request.status] ?? { label: request.status, bg: 'secondary', icon: 'bi-question-circle' };
   const isCreator = request.creator?.id === user?.id;
   const canSubmit  = isCreator && request.status === 'DRAFT';
   const canApprove = isApprover() && ['PENDING_ECONOMY','PENDING_ENTITY_HEAD','PENDING_SPECIALIST'].includes(request.status);
@@ -92,10 +92,10 @@ export default function RequestDetailPage() {
             style={{ fontSize: 13, textDecoration: 'none' }}
             onClick={() => navigate('/solicitudes')}
           >
-            ← Volver a solicitudes
+            <i className="bi bi-arrow-left me-1" aria-hidden="true"></i>Volver a solicitudes
           </button>
           <h4 className="fw-bold mb-1">
-            {status.icon} {request.requestNumber}
+            <i className={`bi ${status.icon} me-2`} aria-hidden="true"></i>{request.requestNumber}
           </h4>
           <Badge bg={status.bg} style={{ fontSize: 13 }}>{status.label}</Badge>
         </div>
@@ -107,7 +107,7 @@ export default function RequestDetailPage() {
               disabled={actionLoading}
               style={{ background: 'linear-gradient(90deg,#0a2d50,#1565a0)', border: 'none', borderRadius: 8, fontSize: 13 }}
             >
-              {actionLoading ? <Spinner size="sm" /> : ' Enviar al Director Económico'}
+              {actionLoading ? <Spinner size="sm" /> : <><i className="bi bi-send me-1" aria-hidden="true"></i>Enviar al Director Econ?mico</>}
             </Button>
           )}
           {canApprove && (
@@ -117,7 +117,7 @@ export default function RequestDetailPage() {
               disabled={actionLoading}
               style={{ borderRadius: 8, fontSize: 13 }}
             >
-              {actionLoading ? <Spinner size="sm" /> : ' Aprobar'}
+              {actionLoading ? <Spinner size="sm" /> : <><i className="bi bi-check-lg me-1" aria-hidden="true"></i>Aprobar</>}
             </Button>
           )}
           {canReject && (
@@ -127,7 +127,7 @@ export default function RequestDetailPage() {
               disabled={actionLoading}
               style={{ borderRadius: 8, fontSize: 13 }}
             >
-               Rechazar
+               <i className="bi bi-x-lg me-1" aria-hidden="true"></i>Rechazar
             </Button>
           )}
           {canAssign && (
@@ -137,7 +137,7 @@ export default function RequestDetailPage() {
               disabled={actionLoading}
               style={{ borderRadius: 8, fontSize: 13 }}
             >
-               Asignar Número
+               <i className="bi bi-hash me-1" aria-hidden="true"></i>Asignar N?mero
             </Button>
           )}
           {canResubmit && (
@@ -146,7 +146,7 @@ export default function RequestDetailPage() {
               onClick={() => navigate(`/solicitudes/${id}/editar`)}
               style={{ borderRadius: 8, fontSize: 13 }}
             >
-              ✏️ Corregir y Reenviar
+              <i className="bi bi-pencil-square me-1" aria-hidden="true"></i>Corregir y Reenviar
             </Button>
           )}
         </div>
@@ -156,7 +156,7 @@ export default function RequestDetailPage() {
 
       {request.status === 'REJECTED' && request.rejectionReason && (
         <Alert variant="danger" className="mb-4" style={{ borderRadius: 12 }}>
-          <strong> Motivo de rechazo:</strong> {request.rejectionReason}
+          <i className="bi bi-x-circle me-1" aria-hidden="true"></i><strong>Motivo de rechazo:</strong> {request.rejectionReason}
           {request.rejectionObservations && (
             <p className="mb-0 mt-1" style={{ fontSize: 13 }}>
               <strong>Observaciones:</strong> {request.rejectionObservations}
@@ -167,14 +167,14 @@ export default function RequestDetailPage() {
 
       {request.approvalNumber && (
         <Alert variant="success" className="mb-4" style={{ borderRadius: 12 }}>
-          <strong> Número de Aprobación:</strong> {request.approvalNumber}
+          <i className="bi bi-check-circle me-1" aria-hidden="true"></i><strong>N?mero de Aprobaci?n:</strong> {request.approvalNumber}
         </Alert>
       )}
 
        {request.finalPdfUrl && (
         <Alert variant="info" className="mb-4" style={{ borderRadius: 12 }}>
           <div className="d-flex justify-content-between align-items-center">
-            <span> <strong>Documento PDF generado</strong></span>
+            <span><i className="bi bi-file-earmark-pdf me-1" aria-hidden="true"></i><strong>Documento PDF generado</strong></span>
             <a
               href={request.finalPdfUrl}
               target="_blank"
@@ -192,7 +192,7 @@ export default function RequestDetailPage() {
         <Col xs={12} md={6}>
           <Card className="border-0 shadow-sm h-100" style={{ borderRadius: 12 }}>
             <Card.Header className="bg-white border-0 pt-4 px-4 pb-0">
-              <h6 className="fw-bold mb-0" style={{ color: '#0a2d50' }}>📋 Información General</h6>
+              <h6 className="fw-bold mb-0" style={{ color: '#0a2d50' }}><i className="bi bi-info-circle me-2" aria-hidden="true"></i>Informaci?n General</h6>
             </Card.Header>
             <Card.Body className="p-4">
               {[
@@ -216,7 +216,7 @@ export default function RequestDetailPage() {
         <Col xs={12} md={6}>
           <Card className="border-0 shadow-sm h-100" style={{ borderRadius: 12 }}>
             <Card.Header className="bg-white border-0 pt-4 px-4 pb-0">
-              <h6 className="fw-bold mb-0" style={{ color: '#0a2d50' }}> Datos Financieros</h6>
+              <h6 className="fw-bold mb-0" style={{ color: '#0a2d50' }}><i className="bi bi-cash-stack me-2" aria-hidden="true"></i>Datos Financieros</h6>
             </Card.Header>
             <Card.Body className="p-4">
               <div className="text-center mb-4">
@@ -249,7 +249,7 @@ export default function RequestDetailPage() {
         <Col xs={12}>
           <Card className="border-0 shadow-sm" style={{ borderRadius: 12 }}>
             <Card.Header className="bg-white border-0 pt-4 px-4 pb-0">
-              <h6 className="fw-bold mb-0" style={{ color: '#0a2d50' }}>📝 Fundamentación</h6>
+              <h6 className="fw-bold mb-0" style={{ color: '#0a2d50' }}><i className="bi bi-journal-text me-2" aria-hidden="true"></i>Fundamentaci?n</h6>
             </Card.Header>
             <Card.Body className="p-4">
               <p style={{ fontSize: 14, lineHeight: 1.7, whiteSpace: 'pre-wrap' }}>
@@ -262,7 +262,7 @@ export default function RequestDetailPage() {
 
       <Modal show={showRejectModal} onHide={() => setShowRejectModal(false)} centered>
         <Modal.Header closeButton>
-          <Modal.Title style={{ fontSize: 16 }}> Rechazar Solicitud</Modal.Title>
+          <Modal.Title style={{ fontSize: 16 }}><i className="bi bi-x-circle me-2" aria-hidden="true"></i>Rechazar Solicitud</Modal.Title>
         </Modal.Header>
         <Modal.Body>
           <Form.Group className="mb-3">
@@ -302,7 +302,7 @@ export default function RequestDetailPage() {
 
       <Modal show={showAssignModal} onHide={() => setShowAssignModal(false)} centered>
         <Modal.Header closeButton>
-          <Modal.Title style={{ fontSize: 16 }}> Asignar Número de Aprobación</Modal.Title>
+          <Modal.Title style={{ fontSize: 16 }}><i className="bi bi-hash me-2" aria-hidden="true"></i>Asignar N?mero de Aprobaci?n</Modal.Title>
         </Modal.Header>
         <Modal.Body>
           <Form.Group>

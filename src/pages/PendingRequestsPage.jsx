@@ -25,7 +25,7 @@ export default function PendingRequestsPage() {
   return (
     <Container fluid className="px-4">
       <div className="mb-4">
-        <h4 className="fw-bold mb-1"> Pendientes de Aprobación</h4>
+                <h4 className="fw-bold mb-1"><i className="bi bi-clock-history me-2" aria-hidden="true"></i>Pendientes de Aprobaci?n</h4>
         <p className="text-muted mb-0" style={{ fontSize: 13 }}>
           Solicitudes que requieren su revisión y aprobación
         </p>
@@ -39,7 +39,7 @@ export default function PendingRequestsPage() {
             </div>
           ) : requests.length === 0 ? (
             <div className="text-center py-5 text-muted">
-              <div style={{ fontSize: 48, marginBottom: 8 }}></div>
+              <div style={{ fontSize: 48, marginBottom: 8 }}><i className="bi bi-check2-circle" aria-hidden="true"></i></div>
               <p className="fw-semibold mb-1">No hay solicitudes pendientes</p>
               <p style={{ fontSize: 13 }}>Todas las solicitudes han sido procesadas</p>
             </div>
